@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevBite — Learn to code in small bites</title>
+<meta name="description" content="Tiny, practical coding lessons in HTML, CSS and JavaScript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8f565'/%3E%3Cpath d='M25 21 14 32l11 11M39 21l11 11-11 11' fill='none' stroke='%230c1210' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0c1210;background-image:radial-gradient(620px 420px at 8% -12%,rgba(200,245,101,.09),transparent 70%),radial-gradient(520px 380px at 100% 0,rgba(127,211,255,.05),transparent 70%);color:#f1efe6;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.025em}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#c8f565;color:#0c1210;font:700 13px/1 ui-monospace,"SFMono-Regular",Consolas,monospace}
+.top nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:#c3d1c9}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:#f1efe6}
+.top nav .nav-cta{background:#f1efe6;color:#0c1210;padding:9px 16px;border-radius:999px;font-weight:700}
+.top nav .nav-cta:hover{background:#c8f565;color:#0c1210}
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:46px;align-items:center;padding:20px 0 30px}
+h1{font-weight:800;font-size:clamp(42px,4.8vw,62px);line-height:.96;letter-spacing:-.045em;margin:0 0 18px}
+.dot{color:#c8f565}
+.lede{color:#9aada3;font-size:17px;line-height:1.6;max-width:44ch;margin:0 0 24px}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn{display:inline-block;background:#c8f565;color:#0c1210;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 22px;border-radius:999px}
+.btn:hover{background:#dcff8a}
+.small{color:#7f9488;font-size:13px;font-weight:600}
+.editor{background:#111b16;border:1px solid #24362d;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px -24px rgba(0,0,0,.85)}
+.tabs{display:flex;align-items:center;gap:4px;padding:11px 12px;border-bottom:1px solid #1d2c25}
+.tabs span{font:600 12px/1 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#8ea297;padding:6px 10px;border-radius:8px}
+.tabs .on{background:#1c2c24;color:#f1efe6}
+.tabs .dots{margin-left:auto;display:flex;gap:6px;padding-right:4px}
+.tabs .dots i{width:8px;height:8px;border-radius:50%;background:#2e4238;display:block}
+.editor pre{margin:0;padding:17px 16px 13px;font:500 14.5px/1.95 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#dfe8e2;overflow-x:auto}
+.ln{display:inline-block;width:26px;color:#4c6357;user-select:none}
+.tag{color:#c8f565}
+.pv{border-top:1px dashed #24362d;background:#0e1713;padding:14px 18px 17px}
+.pv small{display:block;font:600 11.5px ui-monospace,"SFMono-Regular",Consolas,monospace;color:#6f8579;margin-bottom:7px}
+.pv h4{margin:0 0 3px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.pv p{margin:0;color:#9aada3;font-size:14px}
+.track{padding:4px 0 26px}
+.track-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+h2{margin:0;font-weight:800;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em}
+.track-head p{margin:0;color:#7f9488;font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#111b16;border:1px solid #1f3028;border-radius:16px;padding:17px 18px 16px;min-width:0}
+.card:hover{border-color:#2f473b}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.num{font:700 12px/1 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#0c1210;background:#c8f565;border-radius:999px;padding:4px 9px}
+.card.css .num{background:#ff8a66}
+.card.js .num{background:#7fd3ff}
+.mins{font:600 12px/1 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#6f8579}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;letter-spacing:-.015em}
+.card p{margin:0 0 12px;color:#93a69b;font-size:13.5px;line-height:1.55}
+.card pre{margin:0;background:#0b120f;border:1px solid #1b2a23;border-radius:10px;padding:10px 12px;font:500 12.5px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#dbe6df;overflow-x:auto}
+.card pre .sel,.card pre .kw{color:#ff8a66}
+.card pre .prop,.card pre .fn{color:#7fd3ff}
+.card pre .val,.card pre .str{color:#c8f565}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:9px 28px;padding:14px 20px;border-radius:14px;background:#111b16;border:1px solid #1f3028;font-size:13px;font-weight:600;color:#b9c8c0;margin-bottom:22px}
+.facts b{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.facts b:before{content:"";width:7px;height:7px;border-radius:50%;background:#c8f565}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 24px;border-top:1px solid #1b2a23;color:#6f8579;font-size:12.5px}
+a:focus-visible{outline:2px solid #c8f565;outline-offset:3px;border-radius:6px}
+#v{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#v.on{display:block}
+#vf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+@media (max-width:880px){
+  .top nav{gap:16px}.top nav a:not(.nav-cta){display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding:14px 0 28px}
+  .cards{grid-template-columns:1fr}
+  .track-head{display:block}.track-head p{margin-top:4px}
+}
+@media (max-width:460px){
+  .wrap{width:calc(100% - 28px)}
+  h1{font-size:40px}.lede{font-size:15.5px}.editor pre{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="DevBite home"><span class="logo">&lt;/&gt;</span>DevBite</a>
+    <nav aria-label="Main">
+      <a href="#playground">Playground</a>
+      <a href="#track">Lessons</a>
+      <a class="nav-cta" href="#l1">Start lesson 1</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Learn to code in small bites<span class="dot">.</span></h1>
+        <p class="lede">Short, hands-on lessons in HTML, CSS and JavaScript. One idea, one snippet, and you've already built something real.</p>
+        <div class="actions">
+          <a class="btn" href="#l1">Start lesson 1</a>
+          <span class="small">3 lessons · about 6 minutes</span>
+        </div>
+      </div>
+
+      <div class="editor" id="playground" aria-label="Example HTML snippet and its preview">
+        <div class="tabs"><span class="on">index.html</span><span>style.css</span><span>script.js</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <pre><code><span class="ln">1</span><span class="tag">&lt;h1&gt;</span>Hello, world!<span class="tag">&lt;/h1&gt;</span>
+<span class="ln">2</span><span class="tag">&lt;p&gt;</span>Made in under a minute.<span class="tag">&lt;/p&gt;</span></code></pre>
+        <div class="pv">
+          <small>Live preview</small>
+          <h4>Hello, world!</h4>
+          <p>Made in under a minute.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="track" id="track" aria-labelledby="track-title">
+      <div class="track-head">
+        <h2 id="track-title">The starter track</h2>
+        <p>Three tiny lessons. Try each one right now.</p>
+      </div>
+      <div class="cards">
+        <article class="card html" id="l1">
+          <div class="card-top"><span class="num">01</span><span class="mins">2 min</span></div>
+          <h3>Tags give text a job</h3>
+          <p>A tag wraps content and tells the browser what it is.</p>
+          <pre><code>&lt;<span class="sel">h1</span>&gt;Hello, world!&lt;/<span class="sel">h1</span>&gt;</code></pre>
+        </article>
+        <article class="card css" id="l2">
+          <div class="card-top"><span class="num">02</span><span class="mins">2 min</span></div>
+          <h3>Rules change how it looks</h3>
+          <p>A selector picks an element, then declarations style it.</p>
+          <pre><code><span class="sel">h1</span> { <span class="prop">color</span>: <span class="val">#c8f565</span>; }</code></pre>
+        </article>
+        <article class="card js" id="l3">
+          <div class="card-top"><span class="num">03</span><span class="mins">2 min</span></div>
+          <h3>Variables remember values</h3>
+          <p>Store something once, then drop it into any text.</p>
+          <pre><code><span class="kw">const</span> name = <span class="str">"Ada"</span>;
+<span class="fn">alert</span>(`Hi, ${name}!`);</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="facts" id="facts" aria-label="How DevBite works">
+      <b>One idea per lesson</b>
+      <b>Copy-paste snippets</b>
+      <b>No setup or sign-up</b>
+      <b>Works on any device</b>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>DevBite · Small lessons for big ideas.</span>
+    <span>HTML · CSS · JavaScript</span>
+  </footer>
+</div>
+<div id="v" aria-hidden="true"><iframe id="vf" title="New tab" allow="fullscreen"></iframe></div>
+<script>(()=>{
+const B="PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPk5ldyBUYWI8L3RpdGxlPjxzdHlsZT5odG1sLGJvZHl7bWFyZ2luOjA7aGVpZ2h0OjEwMCU7b3ZlcmZsb3c6aGlkZGVuO2JhY2tncm91bmQ6IzAwMH1vYmplY3R7cG9zaXRpb246Zml4ZWQ7aW5zZXQ6MDt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO2JvcmRlcjowO2JhY2tncm91bmQ6IzAwMH0jeHtwb3NpdGlvbjpmaXhlZDtpbnNldDowO3otaW5kZXg6MjtkaXNwbGF5Om5vbmU7cGxhY2UtaXRlbXM6Y2VudGVyO2JhY2tncm91bmQ6IzAwMDtjb2xvcjojYWViNmQ0O2ZvbnQ6MTRweC8xLjUgc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIixzYW5zLXNlcmlmO3RleHQtYWxpZ246Y2VudGVyfSN4IGRpdnttYXgtd2lkdGg6MzAwcHg7cGFkZGluZzoyMHB4fSN4IHB7bWFyZ2luOjAgMCAxNHB4fWJ1dHRvbixhe2ZvbnQ6NjUwIDEzcHggc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIixzYW5zLXNlcmlmO2Rpc3BsYXk6aW5saW5lLWJsb2NrO3BhZGRpbmc6OXB4IDE2cHg7bWFyZ2luOjRweDtib3JkZXI6MDtib3JkZXItcmFkaXVzOjdweDt0ZXh0LWRlY29yYXRpb246bm9uZTtjdXJzb3I6cG9pbnRlcn1idXR0b257YmFja2dyb3VuZDojZmZlNDVjO2NvbG9yOiMxMTE1Mjd9YXtiYWNrZ3JvdW5kOiMxYzIxMzg7Y29sb3I6I2ZmZn08L3N0eWxlPjwvaGVhZD48Ym9keT48ZGl2IGlkPSJ4Ij48ZGl2PjxwPkNvdWxkbid0IGxvYWQgdGhlIHBhZ2UuPC9wPjxidXR0b24gaWQ9InIiIHR5cGU9ImJ1dHRvbiI+VHJ5IGFnYWluPC9idXR0b24+PGEgaWQ9Im8iIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj5PcGVuIHNpdGU8L2E+PC9kaXY+PC9kaXY+PHNjcmlwdD4oKCk9PnsKY29uc3QgWj0idm9pY0hSaFVVRjBNdFp6ZEc5MENQMFJzeHorN0d2SWhZS012cGZxdEFHSm5QN2RJb3hHT2daa1FKbDBVc0JIYjdsaERhNEE5b3JyNzkyWmhMaVo5L3VMbzdmWmxianAwbFJEZjRWVVhROVVUNEJXYzR3QlNRWWhFNW4vZzhDSW5MbXMzcTZMcDRxdW5OM2MxN2dTSnZ0R1VMY1VScmhpWTFRV0VJQWdGeGpmNGx5TGlDT3AwYXJMc3BLTGpLVDlsYzJXWnY1blRKOVRRWjBIYnhNM0hQQXhCYXBQK3NTTHBZQ3QyU3pMLzNtcXBCT3NrUTN6ZW9kMllZQmtXZkppTXdkbk1iSUJZZGdRNnNlUHJLK0p4U0hZdnMyTG9jYjlqUHJNY3B3bVpLQnhWU2hRYTB4R0w2VVFHUTRrdDY3S3FuT28zMWE4dDEyNzRzek13UkxjTm9kbmUwMWtRWEZRRmxGREl6RXhYYk1rRnZpcXErQzV5QzNjeWk3LzhqM04zWC9NN2pkbmY1dFNSQjBoR21SVEt5b3pIUm9oVDhDcXIxSHEyRS9Jd25MTHYrUGV5WGJka2NuREx1RlhUVVVoY2ZvbkkzUW1BRUV4QWRaK3AyKzcyZjNjZ0J6N3YydVA5SUxKalpyblo0QkdjUDBRSFV3VGY1VmpOWlVRQSI7CmNvbnN0IEs9WyJkZXZkIiwib3NlIiwiLTIwIiwiMjYiXTsKY29uc3QgRD1zPT57Y29uc3Qgaz1LLmpvaW4oIiIpLGE9YXRvYihzLnNwbGl0KCIiKS5yZXZlcnNlKCkuam9pbigiIikpLGI9bmV3IFVpbnQ4QXJyYXkoYS5sZW5ndGgpO2ZvcihsZXQgaT0wO2k8YS5sZW5ndGg7aSsrKWJbaV09YS5jaGFyQ29kZUF0KGkpXmsuY2hhckNvZGVBdChpJWsubGVuZ3RoKV4oKGkqNysxMykmMjU1KTtyZXR1cm4gbmV3IFRleHREZWNvZGVyKCkuZGVjb2RlKGIpLnNwbGl0KCJcbiIpfTsKY29uc3QgVT1EKFopLCQ9aT0+ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaSkseD0kKCJ4IiksbyQ9JCgibyIpLHIkPSQoInIiKTsKLyogUzogMCA9IG5vdCBrbm93biB5ZXQsIDEgPSBhbnN3ZXJzLCAyID0gdW5yZWFjaGFibGUuIFRoZSBjaGVja3Mgc3RhcnQgd2hpbGUgdGhlCiAgIGNvdmVyIHBhZ2Ugc3RpbGwgY292ZXJzIHRoZSB0YWIsIHNvIGEgd29ya2luZyBsaW5rIGlzIHJlYWR5IGF0IHRoZSBzd2l0Y2guICovCmxldCBTPVUubWFwKCgpPT4wKSxnbz0wLHJ1bj0wLGN1cj0tMSxnZW49MCxmcmFtZT1udWxsLHRpbWVyPTAsc2V0dGxlZD0wLHJ1bm5pbmc9MDsKY29uc3Qgc3RvcD0oKT0+e2NsZWFyVGltZW91dCh0aW1lcil9Owpjb25zdCBvZmY9KCk9PntydW5uaW5nPTA7c3RvcCgpO2dlbisrO2lmKGZyYW1lKXtmcmFtZS5yZW1vdmUoKTtmcmFtZT1udWxsfWN1cj0tMTtzZXR0bGVkPTA7eC5zdHlsZS5kaXNwbGF5PSJncmlkIjtvJC5ocmVmPVVbMF19Owpjb25zdCBuZXh0PSgpPT57CiAgaWYoZ28hPT0xfHxydW5uaW5nKXJldHVybjsKICBsZXQgaj1VLmZpbmRJbmRleCgoXyxpKT0+U1tpXT09PTEpOwogIGlmKGo8MClqPVUuZmluZEluZGV4KChfLGkpPT5TW2ldPT09MCk7CiAgaWYoajwwKXtvZmYoKTtyZXR1cm59CiAgbW91bnQoaik7Cn07CmNvbnN0IGZhaWw9KCk9PnsKICBpZihjdXI8MClyZXR1cm47CiAgU1tjdXJdPTI7CiAgc3RvcCgpO2dlbisrO2lmKGZyYW1lKXtmcmFtZS5yZW1vdmUoKTtmcmFtZT1udWxsfWN1cj0tMTtydW5uaW5nPTA7c2V0dGxlZD0wO25leHQoKTsKfTsKY29uc3QgbW91bnQ9aT0+ewogIGNvbnN0IG15PSsrZ2VuO2N1cj1pO3J1bm5pbmc9MTtzZXR0bGVkPTA7CiAgaWYoZnJhbWUpe2ZyYW1lLnJlbW92ZSgpO2ZyYW1lPW51bGx9CiAgc3RvcCgpO3guc3R5bGUuZGlzcGxheT0ibm9uZSI7CiAgY29uc3QgZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgib2JqZWN0Iik7CiAgZWwudHlwZT0idGV4dC9odG1sIjtlbC5kYXRhPVVbaV07CiAgZWwub25sb2FkPSgpPT57aWYobXkhPT1nZW58fHNldHRsZWQpcmV0dXJuO3NldHRsZWQ9MTtydW5uaW5nPTA7Z289MjtzdG9wKCl9OwogIGVsLm9uZXJyb3I9KCk9PntpZihteSE9PWdlbnx8c2V0dGxlZClyZXR1cm47ZmFpbCgpfTsKICBkb2N1bWVudC5ib2R5Lmluc2VydEJlZm9yZShlbCx4KTtmcmFtZT1lbDsKICAvKiBObyBhbnN3ZXIgYW5kIG5vdGhpbmcgcmVuZGVyZWQgZm9yIDEwcyAtPiB0cnkgdGhlIG5leHQgbGluay4gKi8KICB0aW1lcj1zZXRUaW1lb3V0KCgpPT57aWYobXk9PT1nZW4mJiFzZXR0bGVkKWZhaWwoKX0sMTAwMDApOwp9Owpjb25zdCBzZXQ9KGksdixyKT0+ewogIGlmKHIhPT1ydW58fFNbaV0hPT0wKXJldHVybjsKICBTW2ldPXY7CiAgaWYoZ28hPT0xKXJldHVybjsKICBpZighcnVubmluZyl7bmV4dCgpO3JldHVybn0KICBpZihzZXR0bGVkKXJldHVybjsKICBpZihjdXI9PT1pKXsKICAgIGNvbnN0IG15PWdlbjsKICAgIGlmKHY9PT0yKXtzdG9wKCk7dGltZXI9c2V0VGltZW91dCgoKT0+e2lmKG15PT09Z2VuJiYhc2V0dGxlZCYmY3VyPT09aSlmYWlsKCl9LDQwMCl9CiAgICBlbHNlIGlmKHY9PT0xKXtzdG9wKCk7dGltZXI9c2V0VGltZW91dCgoKT0+e2lmKG15PT09Z2VuJiYhc2V0dGxlZCYmY3VyPT09aSlmYWlsKCl9LDE1MDAwKX0KICAgIHJldHVybjsKICB9CiAgLyogYSBsYXRlciBsaW5rIGFuc3dlcnMgd2hpbGUgdGhlIGN1cnJlbnQgb25lIGlzIHN0aWxsIHVuY29uZmlybWVkIC0+IHN3aXRjaCBub3cgKi8KICBpZih2PT09MSYmU1tjdXJdPT09MClmYWlsKCk7Cn07CmNvbnN0IGNoZWNrPWk9PnsKICBjb25zdCByPXJ1bixjPW5ldyBBYm9ydENvbnRyb2xsZXIoKTtsZXQgdG89MDsKICBjb25zdCB0PXNldFRpbWVvdXQoKCk9Pnt0bz0xO2MuYWJvcnQoKX0sNDAwMCk7CiAgZmV0Y2goVVtpXSx7bW9kZToibm8tY29ycyIsY2FjaGU6Im5vLXN0b3JlIixjcmVkZW50aWFsczoib21pdCIscmVmZXJyZXJQb2xpY3k6Im5vLXJlZmVycmVyIixzaWduYWw6Yy5zaWduYWx9KQogICAgLnRoZW4oKCk9PntjbGVhclRpbWVvdXQodCk7c2V0KGksMSxyKX0sKCk9PntjbGVhclRpbWVvdXQodCk7aWYoIXRvKXNldChpLDIscil9KTsKfTsKY29uc3QgYmVnaW49KCk9PntpZihnbylyZXR1cm47Z289MTtuZXh0KCl9OwpyJC5vbmNsaWNrPSgpPT57Z289MDtydW4rKztzdG9wKCk7aWYoZnJhbWUpe2ZyYW1lLnJlbW92ZSgpO2ZyYW1lPW51bGx9Y3VyPS0xO3J1bm5pbmc9MDtzZXR0bGVkPTA7Uz1VLm1hcCgoKT0+MCk7VS5mb3JFYWNoKChfLGkpPT5jaGVjayhpKSk7YmVnaW4oKX07CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCJtZXNzYWdlIixlPT57aWYoZS5kYXRhPT09ImciKWJlZ2luKCl9KTsKVS5mb3JFYWNoKChfLGkpPT5jaGVjayhpKSk7CnBhcmVudC5wb3N0TWVzc2FnZSgiciIsIioiKTsKfSkoKTs8L3NjcmlwdD48L2JvZHk+PC9odG1sPgo=";
+const raw=atob(B),bytes=new Uint8Array(raw.length);
+for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+const v=document.getElementById("v"),f=document.getElementById("vf");
+let ready=0,go=0,url="";
+const send=()=>{if(go&&ready){go=2;f.contentWindow.postMessage("g","*")}};
+addEventListener("message",e=>{if(e.source===f.contentWindow&&e.data==="r"){ready=1;send()}});
+try{
+  url=URL.createObjectURL(new Blob([bytes],{type:"text/html"}));
+  f.src=url;
+}catch(e){ready=1}
+setTimeout(()=>{v.classList.add("on");v.removeAttribute("aria-hidden");go=1;send()},1000);
+setTimeout(()=>{if(url)try{URL.revokeObjectURL(url)}catch(e){}},30000);
+})();</script>
+</body>
+</html>
